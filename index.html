@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZoneSync</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-backdrop-type" aria-hidden="true">ZONESYNC</div>
+        <div class="hero-spotlight" aria-hidden="true"></div>
+
+        <nav class="hero-nav">
+            <span class="brand-mark">ZoneSync</span>
+            <button id="format-toggle" class="pill-btn" type="button">24h</button>
+        </nav>
+
+        <div class="hero-content">
+            <p class="eyebrow">GLOBAL TIME · LIVE OVERLAP</p>
+            <div id="hero-clock" class="hero-clock">--:--:--</div>
+            <p id="hero-sub" class="hero-sub">Compare times across global zones and spot call overlaps.</p>
+        </div>
+    </header>
+
+    <main class="app">
+        <section class="controls glass">
+            <label>
+                Base Zone
+                <select id="base-zone"></select>
+            </label>
+            <label>
+                Date
+                <input id="base-date" type="date" />
+            </label>
+            <label>
+                Time
+                <input id="base-time" type="time" value="18:00" />
+            </label>
+            <label>
+                Work Start
+                <select id="work-start"></select>
+            </label>
+            <label>
+                Work End
+                <select id="work-end"></select>
+            </label>
+            <button id="now-btn" class="action-btn" type="button">Use Now</button>
+        </section>
+
+        <section class="add-zone-bar">
+            <select id="add-zone-select"></select>
+            <button id="add-zone-btn" class="action-btn" type="button">+ Add Zone</button>
+        </section>
+
+        <section id="zone-grid" class="zone-grid" aria-live="polite"></section>
+
+        <section class="overlap glass">
+            <div class="overlap-head">
+                <h2>24-Hour Overlap (click any hour to jump)</h2>
+                <button id="copy-summary" class="action-btn" type="button">Copy Summary</button>
+            </div>
+            <div id="overlap-bar" class="overlap-bar"></div>
+            <p id="overlap-text" class="overlap-text"></p>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
